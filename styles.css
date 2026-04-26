@@ -1,0 +1,285 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f7f8;
+  --panel: #ffffff;
+  --text: #172026;
+  --muted: #66737f;
+  --line: #d8dee4;
+  --primary: #1769aa;
+  --primary-hover: #12578e;
+  --danger: #b3261e;
+  --danger-hover: #8f1f19;
+  --focus: #f2b84b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 360px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.popup-shell,
+.options-shell {
+  background: var(--panel);
+}
+
+.popup-shell {
+  width: 360px;
+  padding: 16px;
+}
+
+.options-shell {
+  max-width: 720px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.popup-header,
+.options-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.options-header {
+  display: block;
+  margin-bottom: 24px;
+}
+
+.popup-header h1,
+.options-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.popup-header p,
+.options-header p,
+.snapshot-details p {
+  color: var(--muted);
+}
+
+.icon-button {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 8px;
+  background: #edf1f4;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.small-button {
+  min-height: 38px;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 650;
+}
+
+.primary-button {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.primary-button:hover {
+  background: var(--primary-hover);
+}
+
+.secondary-button,
+.small-button {
+  background: #edf1f4;
+  color: var(--text);
+}
+
+.secondary-button:hover,
+.small-button:hover,
+.icon-button:hover {
+  background: #e1e7eb;
+}
+
+.danger-button {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.danger-button:hover {
+  background: var(--danger-hover);
+}
+
+.status-message {
+  min-height: 22px;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.status-message.error {
+  color: var(--danger);
+}
+
+.snapshots-section,
+.settings-section {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.snapshots-section h2,
+.settings-section h2 {
+  margin-bottom: 12px;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.snapshot-list {
+  display: grid;
+  gap: 10px;
+  max-height: 360px;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.snapshot-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.snapshot-details {
+  min-width: 0;
+}
+
+.snapshot-details h3 {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.snapshot-reason {
+  display: inline-block;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: #eef4ea;
+  color: #386641;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.small-button {
+  min-width: 84px;
+}
+
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.field,
+.toggle-row {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  font-weight: 650;
+}
+
+.toggle-row {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--text);
+  padding: 8px 10px;
+}
+
+.wide-button {
+  margin-top: 16px;
+}
+
+.options-buttons {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  body {
+    min-width: 0;
+  }
+
+  .options-shell {
+    padding: 20px;
+  }
+
+  .options-buttons {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Local Tab Checkpoint",
+  "description": "Save local tab checkpoints and restore them if Chrome closes unexpectedly.",
+  "version": "1.0.0",
+  "permissions": ["tabs", "storage", "alarms"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Local Tab Checkpoint",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}
